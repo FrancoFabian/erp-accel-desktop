@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme{
+    --color-backgroundBodyDark: #000a07;
+    --color-backgroundBodyLight: #f0f0f0;
+    --color-cardLevelDark1: #020220ff;
+    --color-cardLevelLight1: #f0f0f0;
+    --color-etiquetaSuccess: #0db58bff;
+    --color-stopDark: #930808ff;
+    --color-stopLight: #e00a0aff;
+    --color-resetDark: #0d3ab6ff;
+    --color-resetLight: #03489dff;
+    --color-activityDark: #000b07 ;
+   --background-image-carddark: linear-gradient(90deg, #01110bff 0%, #000b07 100%);
+   --background-image-cardlight: linear-gradient(180deg, #bde00aff 0%, #0db583 100%);  
+    
+   --background-image-carddark-2: linear-gradient(230deg, #000e2bff 0%, #00020aff 100%);
+   
+
+}
+
