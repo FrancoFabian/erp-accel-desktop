@@ -1,0 +1,220 @@
+INFORME DE PRÁCTICAS PROFESIONALES — PROYECTO MODULO DE SINCRONIZACION CON PRODUCTOS DE SYSCONM, FALTA POR IMPLEMENTAR EN LA VERDADERA VERSION DEL ERP DE GRUPO ACCEL ESTE ES UN DEMO
+
+1. DESCRIPCIÓN TÉCNICA DEL PROYECTO
+
+- Nombre del proyecto: ERP Accel Desktop (Frontend)
+- Objetivos del proyecto:
+  - Implementar un panel de control para la sincronización de productos en tiempo real.
+  - Supervisar el estado de conexión y reconexión del WebSocket.
+  - Proveer controles de inicio, detención y reinicio del proceso de sincronización.
+  - Visualizar métricas de progreso (porcentaje, categorías completadas, productos procesados, tiempo estimado restante).
+
+- Tecnologías utilizadas:
+  - Lenguajes: TypeScript (5.5+), CSS.
+  - Frameworks/Librerías: React 19, Vite 6, Tailwind CSS 4, Framer Motion, Lucide React, react-hot-toast.
+  - Comunicación en tiempo real: STOMP (@stomp/stompjs) sobre SockJS (sockjs-client).
+  - Herramientas de calidad: ESLint 9, TypeScript-ESLint, React Hooks lint.
+  - Configuración: Variables de entorno via `import.meta.env` y archivo de configuración centralizada `src/config/api.config.ts`.
+
+- Arquitectura y diseño del sistema:
+  - Frontend SPA basado en React + Vite y TypeScript.
+  - Estructura modular:
+    - `components/` (UI: tablero de sincronización, barra de progreso, estado de conexión, mensajes).
+    - `hooks/` (lógica de WebSocket y API: `useSyncWebSocket`, `useSyncApi`).
+    - `config/` (URLs de API y WebSocket, timeouts, headers): `api.config.ts`.
+    - `types/` (tipos y contratos de mensajes de sincronización).
+    - `utils/` (utilidades de WebSocket, formato de duración y estimaciones de tiempo).
+  - Comunicación con backend (Railway) por WebSocket (SockJS) y API REST:
+    - WS URL y topics parametrizados: `/ws/sync`, `/topic/sync-progress`.
+    - Endpoints REST: start/stop/status y refresh de proxy.
+  - Persistencia ligera en cliente: `localStorage` para rehidratar estado de sincronización.
+  - UI reactiva y animada con Framer Motion + Tailwind CSS.
+
+- Nivel de dificultad profesional: Avanzado/Experto
+  - Motivos: manejo robusto de WebSockets con reconexión exponencial, control de estados complejos, integración de UX en tiempo real, parametrización por entorno y buenas prácticas de rendimiento.
+
+2. ACTIVIDADES REALIZADAS
+
+- Tareas específicas ejecutadas:
+  - Implementación del hook `useSyncWebSocket` para conexión STOMP, suscripciones, manejo de errores y reconexión.
+  - Desarrollo del componente `SyncDashboard` con controles (iniciar, detener, reset) y paneles de métricas.
+  - Integración de `react-hot-toast` para notificaciones en tiempo real de eventos (inicio, categoría completada, errores).
+  - Persistencia del estado de sincronización en `localStorage` y rehidratación en montaje.
+  - Centralización de configuración de API y WS en `src/config/api.config.ts` con uso de variables de entorno.
+  - Construcción de componentes de estado `ConnectionStatus`, `ProgressBar`, `StatusMessages` y panel de carga de proxy.
+
+- Metodologías de trabajo aplicadas:
+  - Desarrollo iterativo y orientado a componentes.
+  - Revisiones locales con `vite dev` y linteo con `eslint`.
+  - Control de calidad por lectura de métricas en tiempo real y verificación interactiva del flujo.
+
+- Retos técnicos superados:
+  - Reconexión automática con estrategia exponencial limitada y tope de 30s.
+  - Manejo seguro de parsing de mensajes y tipado fuerte (`SyncProgressMessage`).
+  - Control de memoria en la cola de mensajes reteniendo solo los últimos 100.
+  - UI responsiva y performante con animaciones controladas.
+
+- Contribuciones significativas al proyecto:
+  - Diseño e implementación del dashboard de sincronización y su lógica de tiempo real.
+  - Estandarización de configuración y contratos de comunicación.
+  - Mejora de la experiencia de usuario con feedback inmediato y estimaciones de tiempo.
+
+3. RESULTADOS OBTENIDOS
+
+- Logros alcanzados:
+  - Panel de sincronización funcional con control completo del ciclo de vida (inicio/detención/reset).
+  - Estado de conexión visible y capacidad de reconexión manual y automática.
+  - Visualización de progreso por porcentaje, categorías y productos procesados.
+
+- Métricas de rendimiento (configurables/observables):
+  - Heartbeats: 4s entrante/saliente (ver `src/utils/websocket.utils.ts:12-13`).
+  - Tamaño máximo de chunk WebSocket: 8192 bytes (ver `src/utils/websocket.utils.ts:14`).
+  - Reintentos máximos de reconexión: 5 (por defecto) con base de 1s y tope de 30s (ver `src/config/api.config.ts:24-28` y `src/hooks/useSyncWebSocket.ts:92-105`).
+  - Mensajes retenidos en memoria: últimos 100 (ver `src/hooks/useSyncWebSocket.ts:17-23`).
+
+- Documentación técnica generada:
+  - Este informe.
+  - Guía backend existente: `docs/CONFIGURACION_BACKEND.md`.
+
+- Validaciones y pruebas realizadas:
+  - Verificación manual del flujo de inicio, progreso por página/categoría y finalización.
+  - Pruebas de reconexión desconectando el backend y observando reintentos y recuperación.
+  - Linteo con `npm run lint` para asegurar estilo y reglas de hooks.
+
+4. APRENDIZAJES PROFESIONALES
+
+- Habilidades técnicas adquiridas:
+  - Integración de STOMP sobre SockJS, manejo de eventos y reconexión.
+  - Diseño de hooks React con estados derivados y efectos bien delimitados.
+  - Parametrización por entorno y buenas prácticas de configuración.
+  - Animaciones con Framer Motion y diseño con Tailwind CSS v4.
+
+- Experiencia en trabajo en equipo:
+  - Estructuración del código por responsabilidades, facilitando revisión y colaboración.
+  - Uso de contratos tipados para minimizar ambigüedades entre frontend y backend.
+
+- Gestión de proyectos tecnológicos:
+  - Priorización de funcionalidades de valor (observabilidad del progreso, estabilidad de conexión).
+  - Iteraciones cortas con validaciones rápidas en entorno de desarrollo.
+
+- Mejoras en procesos de desarrollo:
+  - Centralización de configuración y convenciones de componentes.
+  - Límites de memoria y control de backpressure en mensajes del WS.
+  - Persistencia selectiva del estado para mejorar UX tras recargas.
+
+EVIDENCIA DEL TRABAJO REALIZADO
+
+- Fragmentos de código relevantes:
+
+  1) Conexión STOMP, suscripción y manejo de reconexión
+     Archivo: src/hooks/useSyncWebSocket.ts:32-60, 92-105
+
+     const connect = useCallback(() => {
+       if (clientRef.current?.connected || isConnecting) {
+         return;
+       }
+       setIsConnecting(true);
+       setConnectionState('CONNECTING');
+       clearReconnectTimeout();
+       try {
+         const client = createStompClient(API_CONFIG.WS_URL);
+         client.onConnect = () => {
+           setConnectionState('CONNECTED');
+           setIsConnecting(false);
+           reconnectAttemptsRef.current = 0;
+           client.subscribe(API_CONFIG.PROGRESS_TOPIC, (message) => {
+             const progressData: SyncProgressMessage = JSON.parse(message.body);
+             addMessage(progressData);
+           });
+         };
+         // ... errores y desconexión
+         clientRef.current = client;
+         client.activate();
+       } catch (error) {
+         setConnectionState('ERROR');
+         setIsConnecting(false);
+         scheduleReconnect();
+       }
+     }, [isConnecting, addMessage, clearReconnectTimeout]);
+
+     const scheduleReconnect = useCallback(() => {
+       if (reconnectAttemptsRef.current >= maxReconnectAttempts) {
+         return;
+       }
+       const delay = Math.min(API_CONFIG.TIMEOUTS.RECONNECT_DELAY_BASE * Math.pow(2, reconnectAttemptsRef.current), 30000);
+       reconnectAttemptsRef.current += 1;
+       reconnectTimeoutRef.current = setTimeout(() => {
+         connect();
+       }, delay);
+     }, [connect]);
+
+  2) Configuración centralizada de API/WS y límites
+     Archivo: src/config/api.config.ts:4-34
+
+     export const API_CONFIG = {
+       BASE_URL: import.meta.env.VITE_API_BASE_URL || 'https://...railway.app',
+       WS_URL: import.meta.env.VITE_WS_URL || 'https://...railway.app/ws/sync',
+       PROGRESS_TOPIC: import.meta.env.VITE_PROGRESS_TOPIC || '/topic/sync-progress',
+       ENDPOINTS: { SYNC_START: '/api/productos/sync/start?enable=true', ... },
+       TIMEOUTS: { CONNECTION: 10000, RECONNECT_DELAY_BASE: 1000, MAX_RECONNECT_ATTEMPTS: 5 },
+       HEADERS: { 'Content-Type': 'application/json' }
+     } as const;
+
+  3) Utilidad de cliente STOMP y heartbeats
+     Archivo: src/utils/websocket.utils.ts:4-18
+
+     export const createStompClient = (url: string) => {
+       const client = new Client({
+         webSocketFactory: () => new SockJS(url),
+         debug: (str) => { console.log('STOMP Debug:', str); },
+         reconnectDelay: 5000,
+         heartbeatIncoming: 4000,
+         heartbeatOutgoing: 4000,
+         maxWebSocketChunkSize: 8192,
+       });
+       return client;
+     };
+
+  4) Dashboard de sincronización y manejo de mensajes
+     Archivo: src/components/SyncDashboard.tsx:67-135, 185-193, 295-339
+
+     const handleProgressMessage = useCallback((message: SyncProgressMessage) => {
+       switch (message.status) {
+         case 'STARTED':
+           setSyncState('SYNCING');
+           setSyncStats(prev => ({ ...prev, startTime: new Date(), totalCategories: message.totalCategories || 0, totalProducts: message.totalProducts || 0 }));
+           // ... otras transiciones y toasts
+         case 'COMPLETED':
+           setSyncState('COMPLETED');
+           setSyncStats(prev => ({ ...prev, endTime: new Date(), percentage: 100, duration: prev.startTime ? (Date.now() - prev.startTime.getTime()) / 1000 : 0 }));
+           // ...
+       }
+     }, []);
+
+- Diagrama ASCII de arquitectura (simplificado):
+
+  [React + Vite + TS] --hooks--> [useSyncWebSocket] --STOMP/SockJS--> [Backend WS]
+        |                               |                         
+        |                               +--> suscripción /topic/sync-progress
+        |                               +--> reconexión exponencial, heartbeats
+        +--> componentes UI (SyncDashboard, ProgressBar, ConnectionStatus)
+        +--> API REST (start/stop/status) vía useSyncApi
+        +--> Persistencia local (localStorage) para rehidratación
+
+- Capturas sugeridas (no adjuntas en este archivo):
+  - Estado conectado y métricas en tiempo real (tablero principal).
+  - Progreso por categoría y tiempo estimado restante.
+  - Reconexión automática tras caída de backend.
+
+EVALUACIÓN DEL IMPACTO DEL PROYECTO
+
+- Impacto técnico: mejora substancial de observabilidad y control de procesos de sincronización, reducción de tiempos de diagnóstico y mayor resiliencia ante fallos de red.
+- Impacto en negocio: disminución de errores operativos, visibilidad del avance y tiempos, soporte para decisiones de operación durante sincronizaciones críticas.
+
+REFERENCIAS EN CÓDIGO (NAVEGACIÓN)
+
+- src/hooks/useSyncWebSocket.ts:32
+- src/hooks/useSyncWebSocket.ts:92
+- src/utils/websocket.utils.ts:4
+- src/config/api.config.ts:4
+- src/components/SyncDashboard.tsx:67

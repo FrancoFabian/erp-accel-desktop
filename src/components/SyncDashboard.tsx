@@ -7,7 +7,6 @@ import { useSyncWebSocket } from '../hooks/useSyncWebSocket';
 import { ConnectionStatus } from './ConnectionStatus';
 import { ProgressBar } from './ProgressBar';
 import { StatusMessages } from './StatusMessages';
-import { SystemMonitoringPanel } from './SystemMonitoringPanel';
 import { ProxyLoadingPanel } from './ProxyLoadingPanel';
 import { SyncState, SyncStats, SyncProgressMessage } from '../types/sync.types';
 import { formatTimeEstimate, formatDuration } from '../utils/websocket.utils';
@@ -401,14 +400,6 @@ export const SyncDashboard: React.FC = () => {
           <StatusMessages messages={messages} maxHeight="max-h-96" />
         </motion.div>
 
-        {/* System Monitoring Panel */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-        >
-          <SystemMonitoringPanel className="mt-8" />
-        </motion.div>
 
         {/* Proxy Loading Panel */}
         <motion.div
